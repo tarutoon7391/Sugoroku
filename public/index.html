@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>すごろくタウン</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- タイトル -->
+  <section class="screen" id="scr-title">
+    <div class="titleBox">
+      <div class="logo"><span class="logoDice">🎲</span><h1>すごろくタウン</h1></div>
+      <p class="sub">土地を買って、働いて、家族をふやそう。最大6人のオンラインすごろく</p>
+      <label class="nameRow">なまえ <input id="inName" maxlength="8" placeholder="8文字まで" autocomplete="off"></label>
+      <nav class="menu">
+        <button class="btn primary" data-go="create">部屋をつくる</button>
+        <button class="btn" data-go="join">部屋に入る</button>
+        <button class="btn" data-go="solo">CPUとあそぶ</button>
+        <button class="btn ghost" data-go="rules">あそびかた</button>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 部屋に入る -->
+  <section class="screen" id="scr-join">
+    <div class="panel narrow">
+      <h2>部屋に入る</h2>
+      <p class="muted">友だちから聞いた4文字のルームコードを入れてください</p>
+      <input id="inCode" class="codeInput" maxlength="4" placeholder="ABCD" autocomplete="off" spellcheck="false">
+      <div class="row">
+        <button class="btn ghost" data-go="title">もどる</button>
+        <button class="btn primary" id="btnJoin">入る</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 待合室 -->
+  <section class="screen" id="scr-room">
+    <div class="panel roomPanel">
+      <div class="roomHead">
+        <div>
+          <div class="muted small">ルームコード</div>
+          <div class="roomCode" id="roomCode">----</div>
+        </div>
+        <button class="btn small" id="btnCopy">招待リンクをコピー</button>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div class="roomOpts">
+        <span class="muted">ラウンド数</span>
+        <div class="seg" id="segRounds">
+          <button data-r="10">10</button><button data-r="15">15</button><button data-r="20">20</button><button data-r="30">30</button>
+        </div>
+        <span class="muted small" id="roundHint"></span>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="btnLeaveRoom">退出</button>
+        <span class="muted small" id="roomMsg"></span>
+        <button class="btn primary" id="btnStart">スタート</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ゲーム -->
+  <section class="screen" id="scr-game">
+    <div id="boardWrap">
+      <div id="board">
+        <div id="center">
+          <div id="cTop"><span id="cRound">ラウンド 1 / 15</span><span id="cPot">⛲ 募金箱 0G</span></div>
+          <div id="cTurn"></div>
+          <div id="dice"></div>
+          <div id="prompt"></div>
+          <div id="timer"><i></i></div>
+          <div id="cardPop" class="pop"></div>
+          <div id="sheet" class="pop"></div>
+        </div>
+        <div id="tokens"></div>
+      </div>
+    </div>
+    <aside id="side">
+      <div id="sHead">
+        <b>すごろくタウン</b>
+        <span class="muted small" id="sCode"></span>
+        <button class="iconBtn" id="btnSound" title="音">🔊</button>
+        <button class="iconBtn" id="btnMenu" title="メニュー">☰</button>
+        <div id="menuDrop">
+          <button data-m="rules">あそびかた</button>
+          <button data-m="leave">ゲームから抜ける</button>
+        </div>
+      </div>
+      <div id="plist"></div>
+      <div id="log"></div>
+      <div id="stamps"></div>
+    </aside>
+    <div id="fx"></div>
+    <div id="banner"></div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen" id="scr-result">
+    <div class="panel resultPanel">
+      <h2>🏆 けっか発表</h2>
+      <div id="ranking"></div>
+      <div class="row">
+        <button class="btn ghost" id="btnToTitle">タイトルへ</button>
+        <span class="muted small" id="resultMsg"></span>
+        <button class="btn primary" id="btnAgain">もう一度あそぶ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- あそびかた -->
+  <section class="screen" id="scr-rules">
+    <div class="panel rulesPanel">
+      <div class="tabs" id="ruleTabs">
+        <button data-tab="0" class="on">きほん</button><button data-tab="1">マス</button><button data-tab="2">職業</button><button data-tab="3">家族とゴール</button>
+      </div>
+      <div class="tabBody" id="ruleBody">
+        <div class="tab on">
+          <h3>すごろくタウンへようこそ</h3>
+          <ul>
+            <li>2〜6人(CPU をまぜてもOK)で、町をぐるぐるまわるすごろくです。サイコロは2つ。</li>
+            <li>最初に3つの職業から1つえらびます。<b>スタートを通るたびに給料</b>がもらえます。</li>
+            <li>空き地に止まったら<b>買える</b>。ほかの人が自分の土地に止まると<b>レンタル料</b>がもらえます。</li>
+            <li>同じ色の土地を3つそろえると<b>ひとりじめ</b>。レンタル料が1.5倍になります。</li>
+            <li>自分の番のサイコロをふる前に、土地を<b>増築</b>(星を1つ追加)できます。星が多いほどレンタル料が高くなります(最大★4)。自分の土地に止まると半額で増築できます。</li>
+            <li>人の土地に止まってレンタル料を払ったあと、お金があれば<b>買収</b>できます(価値の2倍。★4は買収できない)。</li>
+            <li>払えないときは土地を半額で売ります。それでも足りないと<b>破産</b>です。</li>
+          </ul>
+        </div>
+        <div class="tab" id="ruleSquares"></div>
+        <div class="tab" id="ruleJobs"></div>
+        <div class="tab">
+          <h3>家族</h3>
+          <ul>
+            <li>ライフカードで結婚したり、赤ちゃんやペットがふえると家族がふえます。家族がいるとお祝いがもらえる一方、家族旅行は人数分お金がかかります。</li>
+          </ul>
+          <h3>ゴール</h3>
+          <ul>
+            <li>決めたラウンド数が終わったらゲーム終了。<b>総資産</b>がいちばん多い人の勝ちです。</li>
+            <li>総資産 = 所持金 + 土地の価値(土地代+増築費) + 家族1人につき300G</li>
+            <li>ひとりを残してみんな破産したら、その時点で終了です。</li>
+          </ul>
+          <h3>オンライン</h3>
+          <ul>
+            <li>部屋をつくるとルームコードが出ます。友だちに教えるか、招待リンクを送ってください。</li>
+            <li>通信が切れても、同じ画面を開けば自分の席に戻れます。いない間は CPU が代わりに進めます。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row"><span></span><button class="btn" id="btnRulesBack">もどる</button></div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="reconnect"><div>再接続しています…</div></div>
+  <div id="confirm"><div class="panel narrow"><p id="confirmText"></p><div class="row"><button class="btn ghost" id="confirmNo">やめる</button><button class="btn primary" id="confirmYes">OK</button></div></div></div>
+</div>
+<script src="data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

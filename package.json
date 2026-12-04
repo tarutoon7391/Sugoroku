@@ -1,0 +1,16 @@
+{
+  "name": "sugoroku-town",
+  "version": "1.0.0",
+  "description": "すごろくタウン - 土地を買って働いて家族をふやす、最大6人のオンラインすごろく",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js && node test/smoke.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
